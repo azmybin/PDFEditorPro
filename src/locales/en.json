@@ -1,0 +1,396 @@
+{
+  "common": {
+    "startEditing": "Start Editing",
+    "learnMore": "Learn How It Works",
+    "tryItNow": "Try It Now - It's Free",
+    "openPdfEditor": "Open PDF Editor",
+    "download": "Download",
+    "downloadPdf": "Download PDF",
+    "resetView": "Reset View",
+    "close": "Close",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "clear": "Clear",
+    "add": "Add",
+    "save": "Save",
+    "undo": "Undo",
+    "redo": "Redo"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "howToUse": "How to Use",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "dashboard": "Dashboard"
+  },
+  "hero": {
+    "badge": "100% Private & Secure - No Upload Required",
+    "title": "Edit PDF Files",
+    "titleHighlight": "Directly in Your Browser",
+    "subtitle": "Professional PDF editing made simple. Add text, shapes, signatures, and edit existing content. Your files never leave your computer - 100% client-side processing."
+  },
+  "features": {
+    "title": "Everything You Need to Edit Single-Page PDFs",
+    "subtitle": "Powerful tools designed for professional PDF editing, all running locally in your browser.",
+    "editText": {
+      "title": "Edit Existing Text",
+      "description": "Click on any text in your PDF to edit it directly. Our smart detection finds text automatically."
+    },
+    "addText": {
+      "title": "Add New Text",
+      "description": "Add new text anywhere on your PDF with customizable fonts, sizes, and colors."
+    },
+    "shapes": {
+      "title": "Draw Shapes",
+      "description": "Add rectangles, lines, and other shapes to highlight or annotate your single-page documents."
+    },
+    "signatures": {
+      "title": "Add Signatures",
+      "description": "Draw, type, or upload your signature and place it anywhere on the document."
+    },
+    "singlePage": {
+      "title": "Single-Page Focus",
+      "description": "Optimized for single-page PDFs. Multi-page PDFs will only load the first page."
+    },
+    "panZoom": {
+      "title": "Pan & Zoom",
+      "description": "Navigate large documents easily with smooth pan and zoom controls."
+    },
+    "download": {
+      "title": "Download Instantly",
+      "description": "Export your edited PDF in high quality, ready to share or print."
+    }
+  },
+  "howItWorks": {
+    "title": "How It Works",
+    "subtitle": "Edit your PDFs in three simple steps. No account, no upload, no hassle.",
+    "step1": {
+      "title": "Open Your PDF",
+      "description": "Load your PDF file directly from your computer. It stays local and never uploads to any server."
+    },
+    "step2": {
+      "title": "Edit Content",
+      "description": "Use our powerful tools to edit text, add shapes, insert signatures, and annotate your document."
+    },
+    "step3": {
+      "title": "Download Result",
+      "description": "Export your edited PDF in high quality. Ready to share, print, or archive immediately."
+    }
+  },
+  "benefits": {
+    "title": "Why Choose PDFEdit Pro?",
+    "subtitle": "Unlike other PDF editors, we prioritize your privacy. Your files are processed entirely in your browser - nothing is ever uploaded to our servers.",
+    "noUpload": "No file upload to servers",
+    "noRegistration": "No registration required",
+    "clientSide": "100% client-side processing",
+    "offline": "Works offline after loading",
+    "gdpr": "GDPR compliant by design",
+    "highQuality": "High-quality output"
+  },
+  "cta": {
+    "title": "Ready to Edit Your PDF?",
+    "subtitle": "Start editing now - no signup, no upload, completely free. Your privacy is guaranteed."
+  },
+  "trust": {
+    "encrypted": "End-to-end encrypted",
+    "instant": "Instant processing",
+    "noAccount": "No account needed"
+  },
+  "dashboard": {
+    "title": "PDF Editor Dashboard",
+    "subtitle": "Select a PDF file to start editing. Your file will be processed locally in your browser.",
+    "selectFile": "Select PDF File",
+    "dragDrop": "or drag and drop your PDF here",
+    "supportedFormats": "Supports PDF files up to 10MB",
+    "maxFileSize": "Maximum file size is 10MB. Larger files may cause performance issues.",
+    "singlePageNote": "Note: This tool works with single-page PDFs. Multi-page PDFs will only load the first page.",
+    "recentFiles": "Recent Files",
+    "noRecentFiles": "No recent files"
+  },
+  "editor": {
+    "tools": {
+      "select": "Select",
+      "editText": "Edit Text",
+      "text": "Add Text",
+      "rectangle": "Rectangle",
+      "line": "Line",
+      "signature": "Signature"
+    },
+    "properties": {
+      "title": "Properties",
+      "selectObject": "Select an object to view its properties",
+      "position": "Position",
+      "size": "Size",
+      "opacity": "Opacity",
+      "fillColor": "Fill Color",
+      "strokeColor": "Stroke Color",
+      "overlayColor": "Overlay Color",
+      "overlayColorHint": "Auto-detected from PDF. Adjust to match background.",
+      "fontFamily": "Font Family",
+      "fontSize": "Font Size",
+      "textDetection": "Text Detection",
+      "lineThreshold": "Line Threshold",
+      "lineThresholdHint": "Vertical distance to group text on same line",
+      "spaceThreshold": "Space Threshold",
+      "spaceThresholdHint": "Horizontal gap to separate text blocks"
+    },
+    "signature": {
+      "title": "Add Signature",
+      "draw": "Draw",
+      "type": "Type",
+      "upload": "Upload",
+      "fontStyle": "Font Style",
+      "yourSignature": "Your Signature",
+      "typePlaceholder": "Type your signature...",
+      "preview": "Preview",
+      "addSignature": "Add Signature"
+    },
+    "messages": {
+      "pdfLoaded": "PDF loaded successfully",
+      "pdfLoadFailed": "Failed to load PDF",
+      "noPdfFile": "No PDF file loaded. Please open a PDF from the dashboard.",
+      "textConverted": "Text converted to editable. Edit and press Escape when done.",
+      "noTextDetected": "No text detected at this position. Click directly on PDF text.",
+      "generatingPdf": "Generating PDF...",
+      "downloadSuccess": "PDF downloaded successfully!",
+      "downloadFailed": "Failed to download PDF"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "How to Use PDFEdit Pro - Complete Tutorial Guide",
+    "pageDescription": "Learn how to use PDFEdit Pro to edit PDF files. Complete tutorial with step-by-step instructions for all tools including text editing, shapes, signatures, and more.",
+    "pageKeywords": "pdf editor tutorial, how to edit pdf, pdf editing guide, edit pdf text, add signature to pdf, pdf annotation tutorial",
+    "title": "How to Use PDFEdit Pro",
+    "description": "A complete guide to editing PDF files with our browser-based editor. Learn all the tools and features to become a PDF editing pro.",
+    "steps": {
+      "title": "Step-by-Step Guide",
+      "defaultTitle": "Step Title",
+      "defaultContent": "Step content",
+      "step1": {
+        "title": "Open Your PDF",
+        "content1": "Go to the Dashboard page",
+        "content2": "Click 'Select PDF File' or drag and drop your PDF",
+        "content3": "Your file is loaded locally - nothing is uploaded to any server",
+        "content4": "Note: This tool works with single-page PDFs. Multi-page PDFs will only load the first page."
+      },
+      "step2": {
+        "title": "Navigate the Editor",
+        "content1": "The toolbar is at the top with all editing tools",
+        "content2": "Page thumbnails are on the left (toggle with the sidebar button)",
+        "content3": "Properties panel is on the right for object customization",
+        "content4": "The canvas in the center displays your PDF (single-page support)"
+      },
+      "step3": {
+        "title": "Edit Existing Text",
+        "content1": "Select the Edit Text Tool (E)",
+        "content2": "Adjust Line and Space thresholds in the Properties panel for your PDF",
+        "content3": "Click on any text in the PDF - background color is auto-detected",
+        "content4": "Edit the text directly - adjust overlay color if needed"
+      },
+      "step4": {
+        "title": "Add New Content",
+        "content1": "Use the Text Tool to add new text anywhere",
+        "content2": "Use Shape Tools to add rectangles or lines",
+        "content3": "Lines snap to straight angles automatically",
+        "content4": "Use the Signature Tool to add your signature (draw, type, or upload)"
+      },
+      "step5": {
+        "title": "Customize Objects",
+        "content1": "Select any object with the Select Tool",
+        "content2": "Use the Properties panel to change position, size, colors, fonts, opacity",
+        "content3": "For edited text, adjust the overlay color to match PDF background",
+        "content4": "Resize and rotate using the corner handles"
+      },
+      "step6": {
+        "title": "Download Your PDF",
+        "content1": "Click 'Finish Edit' to center the canvas",
+        "content2": "Click 'Download' to export your edited PDF",
+        "content3": "The PDF is generated in high quality locally",
+        "content4": "Your file is ready to share or print"
+      }
+    },
+    "tools": {
+      "title": "Complete Tools Reference",
+      "description": "Master all the editing tools available in PDFEdit Pro. Each tool is designed for specific tasks.",
+      "selectTool": "Select Tool",
+      "selectToolDescription": "Select, move, resize, and rotate objects on the canvas. Double-click text to edit it.",
+      "editTextTool": "Edit Text Tool",
+      "editTextToolDescription": "Click on existing PDF text to make it editable. Auto-detects background color and creates an overlay. Adjust detection thresholds in the Properties panel for different PDF layouts.",
+      "textTool": "Text Tool",
+      "textToolDescription": "Add new text anywhere on the document. Customize font, size, and color.",
+      "rectangleTool": "Rectangle Tool",
+      "rectangleToolDescription": "Draw rectangles by clicking and dragging. Hold Shift for perfect squares.",
+      "lineTool": "Line Tool",
+      "lineToolDescription": "Draw straight lines. Lines snap to 45° angles by default. Hold Shift to draw at any angle.",
+      "signatureTool": "Signature Tool",
+      "signatureToolDescription": "Add your signature by drawing freehand, typing with handwritten fonts (Dancing Script, Alex Brush, Great Vibes, Kalam), or uploading an image.",
+      "zoomTool": "Zoom",
+      "zoomToolDescription": "Zoom in and out of the document. Use the scroll wheel for quick zoom.",
+      "scrollWheel": "Scroll wheel"
+    },
+    "properties": {
+      "title": "Properties Panel",
+      "description": "The Properties panel on the right side allows you to customize selected objects in real-time.",
+      "positionTitle": "Position & Size",
+      "positionDescription": "Set exact X, Y position and Width, Height in pixels",
+      "opacityTitle": "Opacity Control",
+      "opacityDescription": "Adjust transparency from 0% to 100%",
+      "colorTitle": "Color Options",
+      "colorDescription": "Fill color, stroke color, and overlay color for text editing",
+      "typographyTitle": "Typography",
+      "typographyDescription": "Font family, size, weight, style (bold, italic, underline)",
+      "detectionTitle": "Text Detection Settings",
+      "detectionDescription": "Adjust Line Threshold and Space Threshold for different PDF layouts",
+      "panelTitle": "Properties",
+      "positionSection": "Position",
+      "sizeSection": "Size",
+      "colorsSection": "Colors",
+      "fillLabel": "Fill",
+      "strokeLabel": "Stroke",
+      "opacityLabel": "Opacity",
+      "typographySection": "Typography"
+    },
+    "tips": {
+      "title": "Pro Tips",
+      "keyboardShortcutsTitle": "Keyboard Shortcuts",
+      "keyboardShortcutsDescription": "Use keyboard shortcuts for faster editing. Press the letter shown in the toolbar for each tool.",
+      "holdShiftTitle": "Hold Shift for Free Angles",
+      "holdShiftDescription": "When drawing lines, hold Shift to disable angle snapping and draw at any angle.",
+      "scrollToZoomTitle": "Scroll to Zoom",
+      "scrollToZoomDescription": "Use your mouse scroll wheel to zoom in and out. Zoom is centered on your cursor position.",
+      "signatureFontsTitle": "Signature Font Styles",
+      "signatureFontsDescription": "Choose from 4 handwritten fonts (Dancing Script, Alex Brush, Great Vibes, Kalam) for a professional typed signature.",
+      "adjustTextDetectionTitle": "Adjust Text Detection",
+      "adjustTextDetectionDescription": "Fine-tune Line and Space thresholds in the Properties panel for PDFs with unusual text spacing.",
+      "overlayColorOverrideTitle": "Overlay Color Override",
+      "overlayColorOverrideDescription": "If the auto-detected background color is wrong, manually adjust the Overlay Color in Properties.",
+      "multiSelectTitle": "Multi-Select",
+      "multiSelectDescription": "Hold Shift while clicking to select multiple objects at once.",
+      "escapeToDeselectTitle": "Escape to Deselect",
+      "escapeToDeselectDescription": "Press Escape to deselect all objects or exit text editing mode.",
+      "deleteKeyTitle": "Delete Key",
+      "deleteKeyDescription": "Select an object and press Delete or Backspace to remove it.",
+      "defaultTitle": "Tip Title",
+      "defaultDescription": "Tip description"
+    }
+  },
+  "thankYou": {
+    "title": "Thank You!",
+    "message": "Your PDF has been downloaded successfully.",
+    "supportMessage": "If you found this tool helpful, consider supporting the project. No pressure at all!",
+    "buyMeCoffee": "Buy Me a Coffee",
+    "closeMessage": "You can safely close this page now.",
+    "closePage": "Close Page"
+  },
+  "about": {
+    "pageTitle": "About Secure PDF Editor - Privacy-First PDF Editing",
+    "pageDescription": "Learn about our privacy-first PDF editor that runs entirely in your browser with no uploads required.",
+    "pageKeywords": "secure pdf editor, privacy pdf editor, client-side pdf editing, no upload pdf editor, secure pdf tools",
+    "title": "About Secure PDF Editor",
+    "subtitle": "A Free, Privacy-First PDF Editor Built for the Modern Web",
+    "principle": {
+      "title": "Your Documents Should Never Leave Your Device",
+      "description": "Unlike traditional online PDF editors that require file uploads to remote servers, our editor runs entirely in your browser using client-side processing. This means your PDFs are edited locally on your computer — not stored, scanned, logged, or transmitted anywhere."
+    },
+    "noUploads": "No uploads",
+    "noTracking": "No tracking",
+    "noAccounts": "No accounts",
+    "noCompromises": "No compromises",
+    "why": {
+      "title": "Why We Built This PDF Editor",
+      "problem": "Most “free” PDF editors come with hidden costs:",
+      "mandatoryUploads": "Mandatory file uploads",
+      "serverProcessing": "Server-side processing",
+      "dataRetention": "Data retention risks",
+      "paywalls": "Paywalls for basic features",
+      "solution": "We built Secure PDF Editor to be different. Our goal is to provide root-level PDF editing capabilities — the same depth of control found in professional desktop software — while maintaining maximum security, transparency, and performance."
+    },
+    "clientSide": {
+      "title": "100% Client-Side PDF Processing",
+      "everyEdit": "Every edit happens locally in your browser.",
+      "noUploads": "Your files are never uploaded",
+      "noStorage": "No server storage",
+      "noCloud": "No cloud processing",
+      "noCollection": "No data collection",
+      "noAnalytics": "No analytics tracking your documents",
+      "idealFor": "This approach makes Secure PDF Editor ideal for:",
+      "legal": "Legal documents",
+      "contracts": "Contracts",
+      "financial": "Financial files",
+      "personal": "Personal records",
+      "confidential": "Confidential business PDFs",
+      "ifYouCanOpen": "If you can open the PDF, you can edit it — securely."
+    },
+    "different": {
+      "title": "What Makes Secure PDF Editor Different",
+      "privacy": {
+        "title": "Privacy by Design",
+        "description": "We do not collect, store, or inspect your files. There is no backend file handling, ever."
+      },
+      "fast": {
+        "title": "Fast & Lightweight",
+        "description": "Because there are no uploads or server round-trips, edits are instant — even for multi-page PDFs."
+      },
+      "root": {
+        "title": "Root-Level Editing",
+        "description": "Edit text, objects, layout, and structure directly, not just annotations or overlays."
+      },
+      "free": {
+        "title": "Truly Free",
+        "description": "No trials. No watermarks. No hidden premium lockouts for basic editing."
+      }
+    },
+    "who": {
+      "title": "Who This Tool Is For",
+      "description": "Secure PDF Editor is built for users who care about control and confidentiality, including:",
+      "professionals": "Professionals",
+      "professionalsDesc": "Handling sensitive documents",
+      "freelancers": "Freelancers",
+      "freelancersDesc": "And remote workers",
+      "developers": "Developers",
+      "developersDesc": "And technical users",
+      "students": "Students",
+      "studentsDesc": "And researchers",
+      "anyone": "Anyone",
+      "anyoneDesc": "Who wants to edit PDFs without uploading them",
+      "privacy": "Privacy Minded",
+      "privacyDesc": "Users who value confidentiality",
+      "privacyMatters": "If privacy matters to you, this tool was made for you."
+    },
+    "commitment": {
+      "title": "Our Commitment to Security & Transparency",
+      "description": "We believe trust is earned, not claimed. That's why:",
+      "architecture": "Architecture avoids file uploads entirely",
+      "architectureDesc": "Our design ensures your files never leave your device.",
+      "dependencies": "Minimize external dependencies",
+      "dependenciesDesc": "We keep our codebase clean and secure with minimal third-party libraries.",
+      "design": "Design features with security first, convenience second",
+      "designDesc": "We prioritize your privacy over convenience features.",
+      "explain": "Clearly explain how the editor works",
+      "explainDesc": "Transparency helps you understand and trust our approach.",
+      "trust": "You don't have to “trust” us — the design itself protects you."
+    },
+    "future": {
+      "title": "Looking Ahead",
+      "description": "Secure PDF Editor is continuously evolving. Our roadmap focuses on:",
+      "performance": "Improved performance for large PDFs",
+      "controls": "Advanced editing controls",
+      "accessibility": "Accessibility improvements",
+      "forever": "Keeping the tool free and private forever",
+      "believe": "We believe secure document editing should be a basic right, not a premium feature."
+    },
+    "cta": {
+      "title": "Start Editing — Instantly and Privately",
+      "description": "There's nothing to install and nothing to upload. Just open the editor and start working on your PDF — securely, locally, and for free.",
+      "button": "Open PDF Editor"
+    }
+  },
+  "footer": {
+    "tagline": "Edit PDFs directly in your browser. 100% private, no uploads required.",
+    "product": "Product",
+    "legal": "Legal",
+    "copyright": "© 2025 PDFEdit Pro. All rights reserved."
+  }
+}

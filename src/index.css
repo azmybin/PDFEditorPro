@@ -1,0 +1,325 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Alex+Brush&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Kalam:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Blues - Trust & Professionalism */
+    --primary: 224 76% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 224 76% 58%;
+    
+    /* Background System */
+    --background: 220 20% 97%;
+    --foreground: 224 71% 4%;
+    
+    /* Card & Surface */
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    
+    /* Secondary - Soft blue-gray */
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+    
+    /* Muted */
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    
+    /* Accent - Teal */
+    --accent: 168 76% 36%;
+    --accent-foreground: 0 0% 100%;
+    --accent-glow: 168 76% 46%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border & Input */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 76% 48%;
+    
+    /* Radius */
+    --radius: 0.625rem;
+    
+    /* Editor Specific */
+    --editor-bg: 220 16% 22%;
+    --editor-sidebar: 220 18% 18%;
+    --editor-toolbar: 220 17% 14%;
+    --editor-border: 220 13% 28%;
+    --editor-text: 220 9% 85%;
+    --editor-text-muted: 220 9% 60%;
+    --editor-hover: 220 16% 28%;
+    --editor-active: 224 76% 48%;
+    
+    /* Canvas */
+    --canvas-bg: 220 14% 40%;
+    
+    /* Success */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 224 71% 4%;
+    --sidebar-primary: 224 76% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 224 71% 4%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 224 76% 48%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(224 76% 48%), hsl(224 76% 58%));
+    --gradient-accent: linear-gradient(135deg, hsl(168 76% 36%), hsl(168 76% 46%));
+    --gradient-hero: linear-gradient(180deg, hsl(220 20% 97%) 0%, hsl(220 30% 94%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(220 20% 98%) 100%);
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(224 71% 4% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(224 71% 4% / 0.1), 0 2px 4px -2px hsl(224 71% 4% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(224 71% 4% / 0.1), 0 4px 6px -4px hsl(224 71% 4% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(224 71% 4% / 0.1), 0 8px 10px -6px hsl(224 71% 4% / 0.1);
+    --shadow-glow: 0 0 20px hsl(224 76% 48% / 0.3);
+    --shadow-accent-glow: 0 0 20px hsl(168 76% 36% / 0.3);
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 220 9% 94%;
+    
+    --card: 220 18% 10%;
+    --card-foreground: 220 9% 94%;
+    
+    --popover: 220 18% 10%;
+    --popover-foreground: 220 9% 94%;
+    
+    --primary: 224 76% 58%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 220 14% 16%;
+    --secondary-foreground: 220 9% 80%;
+    
+    --muted: 220 14% 16%;
+    --muted-foreground: 220 9% 60%;
+    
+    --accent: 168 76% 46%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 20%;
+    --input: 220 13% 20%;
+    --ring: 224 76% 58%;
+    
+    --sidebar-background: 220 18% 8%;
+    --sidebar-foreground: 220 9% 94%;
+    --sidebar-primary: 224 76% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 16%;
+    --sidebar-accent-foreground: 220 9% 94%;
+    --sidebar-border: 220 13% 20%;
+    --sidebar-ring: 224 76% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Hero Button Variants */
+  .btn-hero {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-300;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+  }
+  
+  .btn-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-xl), 0 0 30px hsl(224 76% 48% / 0.4);
+  }
+  
+  .btn-hero:active {
+    transform: translateY(0);
+  }
+  
+  .btn-hero-secondary {
+    @apply relative inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-semibold rounded-xl transition-all duration-300;
+    @apply bg-card text-foreground border-2 border-border;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .btn-hero-secondary:hover {
+    @apply border-primary bg-secondary;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  /* Feature Card */
+  .feature-card {
+    @apply relative p-8 rounded-2xl transition-all duration-300;
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--border));
+    box-shadow: var(--shadow-md);
+  }
+  
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: hsl(var(--primary) / 0.3);
+  }
+  
+  /* Editor Tool Button */
+  .tool-btn {
+    @apply flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200;
+    background: transparent;
+    color: hsl(var(--editor-text));
+  }
+  
+  .tool-btn:hover {
+    background: hsl(var(--editor-hover));
+  }
+  
+  .tool-btn.active {
+    background: hsl(var(--editor-active));
+    color: hsl(var(--primary-foreground));
+  }
+  
+  /* Editor Panel */
+  .editor-panel {
+    background: hsl(var(--editor-sidebar));
+    border-color: hsl(var(--editor-border));
+  }
+  
+  /* Glass Effect */
+  .glass {
+    @apply backdrop-blur-md;
+    background: hsl(var(--background) / 0.8);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+  
+  /* Animated Gradient Border */
+  .gradient-border {
+    @apply relative;
+  }
+  
+  .gradient-border::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl p-[2px];
+    background: var(--gradient-primary);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  
+  /* Page Section */
+  .section {
+    @apply py-20 md:py-28;
+  }
+  
+  /* Container */
+  .container-narrow {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-wide {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+  
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+  
+  /* Animation Delays */
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+  
+  /* Scrollbar Styling for Editor */
+  .scrollbar-editor::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-editor::-webkit-scrollbar-track {
+    background: hsl(var(--editor-sidebar));
+  }
+  
+  .scrollbar-editor::-webkit-scrollbar-thumb {
+    background: hsl(var(--editor-border));
+    border-radius: 3px;
+  }
+  
+  .scrollbar-editor::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--editor-text-muted));
+  }
+}
+
+/* PDF.js Text Layer */
+.textLayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.2;
+  line-height: 1;
+}
+
+.textLayer > span {
+  position: absolute;
+  white-space: pre;
+  transform-origin: 0% 0%;
+}
+
+/* Fabric.js Canvas Container */
+.canvas-container {
+  position: relative !important;
+}
+
+.upper-canvas {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}

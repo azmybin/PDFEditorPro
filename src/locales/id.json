@@ -1,0 +1,396 @@
+{
+  "common": {
+    "startEditing": "Mulai Mengedit",
+    "learnMore": "Pelajari Cara Kerjanya",
+    "tryItNow": "Coba Sekarang - Gratis",
+    "openPdfEditor": "Buka Editor PDF",
+    "download": "Unduh",
+    "downloadPdf": "Unduh PDF",
+    "resetView": "Reset Tampilan",
+    "close": "Tutup",
+    "cancel": "Batal",
+    "confirm": "Konfirmasi",
+    "delete": "Hapus",
+    "clear": "Bersihkan",
+    "add": "Tambah",
+    "save": "Simpan",
+    "undo": "Batalkan",
+    "redo": "Ulangi"
+  },
+  "nav": {
+    "home": "Beranda",
+    "about": "Tentang",
+    "howToUse": "Cara Penggunaan",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "dashboard": "Dasbor"
+  },
+  "hero": {
+    "badge": "100% Privat & Aman - Tidak Perlu Unggah",
+    "title": "Edit File PDF",
+    "titleHighlight": "Langsung di Browser Anda",
+    "subtitle": "Pengeditan PDF profesional menjadi mudah. Tambahkan teks, bentuk, tanda tangan, dan edit konten yang ada. File Anda tidak pernah meninggalkan komputer - 100% diproses di sisi klien."
+  },
+  "features": {
+    "title": "Semua yang Anda Butuhkan untuk Mengedit PDF Satu Halaman",
+    "subtitle": "Alat canggih yang dirancang untuk pengeditan PDF profesional, semua berjalan secara lokal di browser Anda.",
+    "editText": {
+      "title": "Edit Teks yang Ada",
+      "description": "Klik pada teks apa pun di PDF Anda untuk mengeditnya langsung. Deteksi pintar kami menemukan teks secara otomatis."
+    },
+    "addText": {
+      "title": "Tambah Teks Baru",
+      "description": "Tambahkan teks baru di mana saja pada PDF Anda dengan font, ukuran, dan warna yang dapat disesuaikan."
+    },
+    "shapes": {
+      "title": "Gambar Bentuk",
+      "description": "Tambahkan persegi panjang, garis, dan bentuk lainnya untuk menyorot atau memberi anotasi pada dokumen satu halaman Anda."
+    },
+    "signatures": {
+      "title": "Tambah Tanda Tangan",
+      "description": "Gambar, ketik, atau unggah tanda tangan Anda dan letakkan di mana saja pada dokumen."
+    },
+    "singlePage": {
+      "title": "Fokus Satu Halaman",
+      "description": "Dioptimalkan untuk PDF satu halaman. PDF multi-halaman hanya akan memuat halaman pertama."
+    },
+    "panZoom": {
+      "title": "Geser & Zoom",
+      "description": "Navigasi dokumen besar dengan mudah dengan kontrol geser dan zoom yang halus."
+    },
+    "download": {
+      "title": "Unduh Langsung",
+      "description": "Ekspor PDF yang sudah diedit dengan kualitas tinggi, siap untuk dibagikan atau dicetak."
+    }
+  },
+  "howItWorks": {
+    "title": "Cara Kerjanya",
+    "subtitle": "Edit PDF Anda dalam tiga langkah sederhana. Tanpa akun, tanpa unggah, tanpa ribet.",
+    "step1": {
+      "title": "Buka PDF Anda",
+      "description": "Muat file PDF langsung dari komputer Anda. File tetap lokal dan tidak pernah diunggah ke server mana pun."
+    },
+    "step2": {
+      "title": "Edit Konten",
+      "description": "Gunakan alat canggih kami untuk mengedit teks, menambahkan bentuk, menyisipkan tanda tangan, dan memberi anotasi pada dokumen Anda."
+    },
+    "step3": {
+      "title": "Unduh Hasil",
+      "description": "Ekspor PDF yang sudah diedit dengan kualitas tinggi. Siap untuk dibagikan, dicetak, atau diarsipkan segera."
+    }
+  },
+  "benefits": {
+    "title": "Mengapa Memilih PDFEdit Pro?",
+    "subtitle": "Berbeda dengan editor PDF lainnya, kami mengutamakan privasi Anda. File Anda diproses sepenuhnya di browser Anda - tidak ada yang pernah diunggah ke server kami.",
+    "noUpload": "Tidak ada unggah file ke server",
+    "noRegistration": "Tidak perlu registrasi",
+    "clientSide": "100% diproses di sisi klien",
+    "offline": "Bekerja offline setelah dimuat",
+    "gdpr": "Sesuai GDPR secara desain",
+    "highQuality": "Output berkualitas tinggi"
+  },
+  "cta": {
+    "title": "Siap Mengedit PDF Anda?",
+    "subtitle": "Mulai mengedit sekarang - tanpa daftar, tanpa unggah, sepenuhnya gratis. Privasi Anda dijamin."
+  },
+  "trust": {
+    "encrypted": "Terenkripsi end-to-end",
+    "instant": "Pemrosesan instan",
+    "noAccount": "Tidak perlu akun"
+  },
+  "dashboard": {
+    "title": "Dasbor Editor PDF",
+    "subtitle": "Pilih file PDF untuk mulai mengedit. File Anda akan diproses secara lokal di browser Anda.",
+    "selectFile": "Pilih File PDF",
+    "dragDrop": "atau seret dan lepas PDF Anda di sini",
+    "supportedFormats": "Mendukung file PDF hingga 10MB",
+    "maxFileSize": "Ukuran file maksimal adalah 10MB. File yang lebih besar dapat menyebabkan masalah kinerja.",
+    "singlePageNote": "Catatan: Alat ini bekerja dengan PDF satu halaman. PDF multi-halaman hanya akan memuat halaman pertama.",
+    "recentFiles": "File Terbaru",
+    "noRecentFiles": "Tidak ada file terbaru"
+  },
+  "editor": {
+    "tools": {
+      "select": "Pilih",
+      "editText": "Edit Teks",
+      "text": "Tambah Teks",
+      "rectangle": "Persegi Panjang",
+      "line": "Garis",
+      "signature": "Tanda Tangan"
+    },
+    "properties": {
+      "title": "Properti",
+      "selectObject": "Pilih objek untuk melihat propertinya",
+      "position": "Posisi",
+      "size": "Ukuran",
+      "opacity": "Opasitas",
+      "fillColor": "Warna Isi",
+      "strokeColor": "Warna Garis",
+      "overlayColor": "Warna Overlay",
+      "overlayColorHint": "Terdeteksi otomatis dari PDF. Sesuaikan untuk mencocokkan latar belakang.",
+      "fontFamily": "Jenis Font",
+      "fontSize": "Ukuran Font",
+      "textDetection": "Deteksi Teks",
+      "lineThreshold": "Ambang Baris",
+      "lineThresholdHint": "Jarak vertikal untuk mengelompokkan teks pada baris yang sama",
+      "spaceThreshold": "Ambang Spasi",
+      "spaceThresholdHint": "Jarak horizontal untuk memisahkan blok teks"
+    },
+    "signature": {
+      "title": "Tambah Tanda Tangan",
+      "draw": "Gambar",
+      "type": "Ketik",
+      "upload": "Unggah",
+      "fontStyle": "Gaya Font",
+      "yourSignature": "Tanda Tangan Anda",
+      "typePlaceholder": "Ketik tanda tangan Anda...",
+      "preview": "Pratinjau",
+      "addSignature": "Tambah Tanda Tangan"
+    },
+    "messages": {
+      "pdfLoaded": "PDF berhasil dimuat",
+      "pdfLoadFailed": "Gagal memuat PDF",
+      "noPdfFile": "Tidak ada file PDF yang dimuat. Silakan buka PDF dari dasbor.",
+      "textConverted": "Teks dikonversi menjadi dapat diedit. Edit dan tekan Escape setelah selesai.",
+      "noTextDetected": "Tidak ada teks terdeteksi pada posisi ini. Klik langsung pada teks PDF.",
+      "generatingPdf": "Membuat PDF...",
+      "downloadSuccess": "PDF berhasil diunduh!",
+      "downloadFailed": "Gagal mengunduh PDF"
+    }
+  },
+  "howToUse": {
+    "pageTitle": "Cara Menggunakan PDFEdit Pro - Panduan Tutorial Lengkap",
+    "pageDescription": "Pelajari cara menggunakan PDFEdit Pro untuk mengedit file PDF. Tutorial lengkap dengan instruksi langkah demi langkah untuk semua alat termasuk pengeditan teks, bentuk, tanda tangan, dan lainnya.",
+    "pageKeywords": "tutorial editor pdf, cara edit pdf, panduan edit pdf, edit teks pdf, tambah tanda tangan pdf, tutorial anotasi pdf",
+    "title": "Cara Menggunakan PDFEdit Pro",
+    "description": "Panduan lengkap untuk mengedit file PDF dengan editor berbasis browser kami. Pelajari semua alat dan fitur untuk menjadi ahli pengeditan PDF.",
+    "steps": {
+      "title": "Panduan Langkah Demi Langkah",
+      "defaultTitle": "Judul Langkah",
+      "defaultContent": "Isi langkah",
+      "step1": {
+        "title": "Buka PDF Anda",
+        "content1": "Pergi ke halaman Dasbor",
+        "content2": "Klik 'Pilih File PDF' atau seret dan lepas PDF Anda",
+        "content3": "File Anda dimuat secara lokal - tidak ada yang diunggah ke server mana pun",
+        "content4": "Catatan: Alat ini bekerja dengan PDF satu halaman. PDF multi-halaman hanya akan memuat halaman pertama."
+      },
+      "step2": {
+        "title": "Navigasi Editor",
+        "content1": "Toolbar ada di atas dengan semua alat pengeditan",
+        "content2": "Thumbnail halaman ada di sebelah kiri (aktifkan dengan tombol sidebar)",
+        "content3": "Panel properti ada di sebelah kanan untuk kustomisasi objek",
+        "content4": "Kanvas di tengah menampilkan PDF Anda (dukungan satu halaman)"
+      },
+      "step3": {
+        "title": "Edit Teks yang Ada",
+        "content1": "Pilih Alat Edit Teks (E)",
+        "content2": "Sesuaikan ambang Baris dan Spasi di panel Properti untuk PDF Anda",
+        "content3": "Klik pada teks apa pun di PDF - warna latar belakang terdeteksi otomatis",
+        "content4": "Edit teks secara langsung - sesuaikan warna overlay jika perlu"
+      },
+      "step4": {
+        "title": "Tambah Konten Baru",
+        "content1": "Gunakan Alat Teks untuk menambahkan teks di mana saja",
+        "content2": "Gunakan Alat Bentuk untuk menambahkan persegi panjang atau garis",
+        "content3": "Garis menempel ke sudut lurus secara otomatis",
+        "content4": "Gunakan Alat Tanda Tangan untuk menambahkan tanda tangan Anda (gambar, ketik, atau unggah)"
+      },
+      "step5": {
+        "title": "Kustomisasi Objek",
+        "content1": "Pilih objek apa pun dengan Alat Pilih",
+        "content2": "Gunakan panel Properti untuk mengubah posisi, ukuran, warna, font, opasitas",
+        "content3": "Untuk teks yang diedit, sesuaikan warna overlay agar cocok dengan latar belakang PDF",
+        "content4": "Ubah ukuran dan putar menggunakan pegangan sudut"
+      },
+      "step6": {
+        "title": "Unduh PDF Anda",
+        "content1": "Klik 'Selesai Mengedit' untuk memusatkan kanvas",
+        "content2": "Klik 'Unduh' untuk mengekspor PDF yang sudah diedit",
+        "content3": "PDF dibuat secara lokal dengan kualitas tinggi",
+        "content4": "File Anda siap dibagikan atau dicetak"
+      }
+    },
+    "tools": {
+      "title": "Referensi Alat Lengkap",
+      "description": "Kuasai semua alat pengeditan yang tersedia di PDFEdit Pro. Setiap alat dirancang untuk tugas tertentu.",
+      "selectTool": "Alat Pilih",
+      "selectToolDescription": "Pilih, pindahkan, ubah ukuran, dan putar objek di kanvas. Klik dua kali teks untuk mengeditnya.",
+      "editTextTool": "Alat Edit Teks",
+      "editTextToolDescription": "Klik pada teks PDF yang ada untuk membuatnya dapat diedit. Secara otomatis mendeteksi warna latar belakang dan membuat overlay. Sesuaikan ambang deteksi di panel Properti untuk tata letak PDF yang berbeda.",
+      "textTool": "Alat Teks",
+      "textToolDescription": "Tambahkan teks baru di mana saja pada dokumen. Kustomisasi font, ukuran, dan warna.",
+      "rectangleTool": "Alat Persegi Panjang",
+      "rectangleToolDescription": "Gambar persegi panjang dengan mengklik dan menyeret. Tahan Shift untuk persegi sempurna.",
+      "lineTool": "Alat Garis",
+      "lineToolDescription": "Gambar garis lurus. Garis menempel ke sudut 45° secara default. Tahan Shift untuk menggambar pada sudut apa pun.",
+      "signatureTool": "Alat Tanda Tangan",
+      "signatureToolDescription": "Tambahkan tanda tangan Anda dengan menggambar bebas, mengetik dengan font tulisan tangan (Dancing Script, Alex Brush, Great Vibes, Kalam), atau mengunggah gambar.",
+      "zoomTool": "Zoom",
+      "zoomToolDescription": "Perbesar dan perkecil dokumen. Gunakan roda gulir untuk zoom cepat.",
+      "scrollWheel": "Roda gulir"
+    },
+    "properties": {
+      "title": "Panel Properti",
+      "description": "Panel Properti di sebelah kanan memungkinkan Anda menyesuaikan objek yang dipilih secara real-time.",
+      "positionTitle": "Posisi & Ukuran",
+      "positionDescription": "Atur posisi X, Y dan Lebar, Tinggi dalam piksel secara tepat",
+      "opacityTitle": "Kontrol Opasitas",
+      "opacityDescription": "Sesuaikan transparansi dari 0% hingga 100%",
+      "colorTitle": "Opsi Warna",
+      "colorDescription": "Warna isi, warna garis, dan warna overlay untuk pengeditan teks",
+      "typographyTitle": "Tipografi",
+      "typographyDescription": "Jenis font, ukuran, berat, gaya (tebal, miring, garis bawah)",
+      "detectionTitle": "Pengaturan Deteksi Teks",
+      "detectionDescription": "Sesuaikan Ambang Baris dan Ambang Spasi untuk tata letak PDF yang berbeda",
+      "panelTitle": "Properti",
+      "positionSection": "Posisi",
+      "sizeSection": "Ukuran",
+      "colorsSection": "Warna",
+      "fillLabel": "Isi",
+      "strokeLabel": "Garis",
+      "opacityLabel": "Opasitas",
+      "typographySection": "Tipografi"
+    },
+    "tips": {
+      "title": "Tips Profesional",
+      "keyboardShortcutsTitle": "Pintasan Keyboard",
+      "keyboardShortcutsDescription": "Gunakan pintasan keyboard untuk pengeditan yang lebih cepat. Tekan huruf yang ditampilkan di toolbar untuk setiap alat.",
+      "holdShiftTitle": "Tahan Shift untuk Sudut Bebas",
+      "holdShiftDescription": "Saat menggambar garis, tahan Shift untuk menonaktifkan snapping sudut dan menggambar pada sudut apa pun.",
+      "scrollToZoomTitle": "Gulir untuk Zoom",
+      "scrollToZoomDescription": "Gunakan roda gulir mouse Anda untuk memperbesar dan memperkecil. Zoom dipusatkan pada posisi kursor Anda.",
+      "signatureFontsTitle": "Gaya Font Tanda Tangan",
+      "signatureFontsDescription": "Pilih dari 4 font tulisan tangan (Dancing Script, Alex Brush, Great Vibes, Kalam) untuk tanda tangan ketik profesional.",
+      "adjustTextDetectionTitle": "Sesuaikan Deteksi Teks",
+      "adjustTextDetectionDescription": "Atur ulang ambang Baris dan Spasi di panel Properti untuk PDF dengan spasi teks yang tidak biasa.",
+      "overlayColorOverrideTitle": "Ganti Warna Overlay",
+      "overlayColorOverrideDescription": "Jika warna latar belakang yang terdeteksi otomatis salah, sesuaikan secara manual Warna Overlay di Properti.",
+      "multiSelectTitle": "Pilih Banyak",
+      "multiSelectDescription": "Tahan Shift saat mengklik untuk memilih beberapa objek sekaligus.",
+      "escapeToDeselectTitle": "Escape untuk Batal Pilih",
+      "escapeToDeselectDescription": "Tekan Escape untuk membatalkan pilihan semua objek atau keluar dari mode pengeditan teks.",
+      "deleteKeyTitle": "Tombol Hapus",
+      "deleteKeyDescription": "Pilih objek dan tekan Hapus atau Backspace untuk menghapusnya.",
+      "defaultTitle": "Judul Tips",
+      "defaultDescription": "Deskripsi tips"
+    }
+  },
+  "thankYou": {
+    "title": "Terima Kasih!",
+    "message": "PDF Anda telah berhasil diunduh.",
+    "supportMessage": "Jika Anda merasa alat ini bermanfaat, pertimbangkan untuk mendukung proyek ini. Tidak ada tekanan sama sekali!",
+    "buyMeCoffee": "Belikan Saya Kopi",
+    "closeMessage": "Anda dapat menutup halaman ini dengan aman sekarang.",
+    "closePage": "Tutup Halaman"
+  },
+  "about": {
+    "pageTitle": "Tentang Secure PDF Editor - Pengeditan PDF Berbasis Privasi",
+    "pageDescription": "Pelajari tentang editor PDF berbasis privasi kami yang berjalan sepenuhnya di browser Anda tanpa perlu unggah.",
+    "pageKeywords": "editor pdf aman, editor pdf privat, pengeditan pdf sisi klien, editor pdf tanpa unggah, alat pdf aman",
+    "title": "Tentang Secure PDF Editor",
+    "subtitle": "Editor PDF Gratis dan Berbasis Privasi yang Dibangun untuk Web Modern",
+    "principle": {
+      "title": "Dokumen Anda Tidak Boleh Meninggalkan Perangkat Anda",
+      "description": "Berbeda dengan editor PDF online tradisional yang memerlukan unggah berkas ke server jarak jauh, editor kami berjalan sepenuhnya di browser Anda menggunakan pemrosesan sisi klien. Ini berarti PDF Anda diedit secara lokal di komputer Anda — tidak disimpan, dipindai, dicatat, atau ditransmisikan ke mana pun."
+    },
+    "noUploads": "Tidak ada unggah",
+    "noTracking": "Tidak ada pelacakan",
+    "noAccounts": "Tidak perlu akun",
+    "noCompromises": "Tidak ada kompromi",
+    "why": {
+      "title": "Mengapa Kami Membangun Editor PDF Ini",
+      "problem": "Kebanyakan editor PDF \"gratis\" datang dengan biaya tersembunyi:",
+      "mandatoryUploads": "Unggah berkas wajib",
+      "serverProcessing": "Pemrosesan sisi server",
+      "dataRetention": "Risiko retensi data",
+      "paywalls": "Pembatasan berbayar untuk fitur dasar",
+      "solution": "Kami membangun Secure PDF Editor agar berbeda. Tujuan kami adalah menyediakan kemampuan pengeditan PDF tingkat dasar — kedalaman kontrol yang sama yang ditemukan di perangkat lunak desktop profesional — sambil menjaga keamanan, transparansi, dan kinerja maksimal."
+    },
+    "clientSide": {
+      "title": "Pemrosesan PDF 100% Sisi Klien",
+      "everyEdit": "Setiap editan terjadi secara lokal di browser Anda.",
+      "noUploads": "Berkas Anda tidak pernah diunggah",
+      "noStorage": "Tidak ada penyimpanan server",
+      "noCloud": "Tidak ada pemrosesan awan",
+      "noCollection": "Tidak ada pengumpulan data",
+      "noAnalytics": "Tidak ada analitik yang melacak dokumen Anda",
+      "idealFor": "Pendekatan ini membuat Secure PDF Editor ideal untuk:",
+      "legal": "Dokumen hukum",
+      "contracts": "Kontrak",
+      "financial": "Berkas keuangan",
+      "personal": "Rekam pribadi",
+      "confidential": "PDF bisnis rahasia",
+      "ifYouCanOpen": "Jika Anda bisa membuka PDF, Anda bisa mengeditnya — secara aman."
+    },
+    "different": {
+      "title": "Apa yang Membuat Secure PDF Editor Berbeda",
+      "privacy": {
+        "title": "Privasi dengan Desain",
+        "description": "Kami tidak mengumpulkan, menyimpan, atau memeriksa berkas Anda. Tidak ada penanganan berkas backend, sama sekali."
+      },
+      "fast": {
+        "title": "Cepat & Ringan",
+        "description": "Karena tidak ada unggah atau perjalanan bolak-balik server, editan langsung — bahkan untuk PDF multi-halaman."
+      },
+      "root": {
+        "title": "Pengeditan Tingkat Dasar",
+        "description": "Edit teks, objek, tata letak, dan struktur secara langsung, bukan hanya anotasi atau overlay."
+      },
+      "free": {
+        "title": "Benar-benar Gratis",
+        "description": "Tidak ada uji coba. Tidak ada tanda air. Tidak ada pembatasan premium tersembunyi untuk pengeditan dasar."
+      }
+    },
+    "who": {
+      "title": "Untuk Siapa Alat Ini",
+      "description": "Secure PDF Editor dibangun untuk pengguna yang peduli akan kontrol dan kerahasiaan, termasuk:",
+      "professionals": "Profesional",
+      "professionalsDesc": "Menangani dokumen sensitif",
+      "freelancers": "Freelancer",
+      "freelancersDesc": "Dan pekerja jarak jauh",
+      "developers": "Pengembang",
+      "developersDesc": "Dan pengguna teknis",
+      "students": "Mahasiswa",
+      "studentsDesc": "Dan peneliti",
+      "anyone": "Siapa pun",
+      "anyoneDesc": "Yang ingin mengedit PDF tanpa mengunggahnya",
+      "privacy": "Pengguna yang Peduli Privasi",
+      "privacyDesc": "Pengguna yang menghargai kerahasiaan",
+      "privacyMatters": "Jika privasi penting bagi Anda, alat ini dibuat untuk Anda."
+    },
+    "commitment": {
+      "title": "Komitmen Kami terhadap Keamanan & Transparansi",
+      "description": "Kami percaya kepercayaan diperoleh, bukan diklaim. Karena itu:",
+      "architecture": "Arsitektur menghindari unggah berkas sepenuhnya",
+      "architectureDesc": "Desain kami memastikan berkas Anda tidak pernah meninggalkan perangkat Anda.",
+      "dependencies": "Meminimalkan ketergantungan eksternal",
+      "dependenciesDesc": "Kami menjaga basis kode kami tetap bersih dan aman dengan pustaka pihak ketiga minimal.",
+      "design": "Mendesain fitur dengan keamanan terlebih dahulu, kenyamanan kedua",
+      "designDesc": "Kami mengutamakan privasi Anda di atas fitur kenyamanan.",
+      "explain": "Menjelaskan secara jelas bagaimana editor bekerja",
+      "explainDesc": "Transparansi membantu Anda memahami dan mempercayai pendekatan kami.",
+      "trust": "Anda tidak perlu \"mempercayai\" kami — desain itu sendiri yang melindungi Anda."
+    },
+    "future": {
+      "title": "Masa Depan",
+      "description": "Secure PDF Editor terus berkembang. Rencana kerja kami berfokus pada:",
+      "performance": "Peningkatan kinerja untuk PDF besar",
+      "controls": "Kontrol pengeditan lanjutan",
+      "accessibility": "Peningkatan aksesibilitas",
+      "forever": "Menjaga alat tetap gratis dan privat selamanya",
+      "believe": "Kami percaya pengeditan dokumen aman seharusnya menjadi hak dasar, bukan fitur premium."
+    },
+    "cta": {
+      "title": "Mulai Mengedit — Secara Instan dan Pribadi",
+      "description": "Tidak ada yang perlu diinstal dan tidak ada yang perlu diunggah. Cukup buka editor dan mulai bekerja pada PDF Anda — secara aman, lokal, dan gratis.",
+      "button": "Buka Editor PDF"
+    }
+  },
+  "footer": {
+    "tagline": "Edit PDF langsung di browser Anda. 100% privat, tidak perlu unggah.",
+    "product": "Produk",
+    "legal": "Hukum",
+    "copyright": "© 2025 PDFEdit Pro. Hak cipta dilindungi."
+  }
+}
