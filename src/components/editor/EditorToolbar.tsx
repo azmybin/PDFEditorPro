@@ -53,7 +53,7 @@ export const EditorToolbar = ({
   const zoomPercentage = Math.round(zoom * 100);
 
   const handleGoHome = () => {
-    window.open("/dashboard", "_blank");
+    window.location.href = "/dashboard";
   };
 
   return (

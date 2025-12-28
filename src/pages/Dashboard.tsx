@@ -44,15 +44,15 @@ const Dashboard = () => {
     // Show loading indicator
     toast.loading("Processing PDF file...");
 
-    // Store file in session storage as base64
+    // Store file in local storage as base64 (accessible across tabs)
     fileToBase64(file)
       .then(base64 => {
-        sessionStorage.setItem("pdfFile", base64);
-        sessionStorage.setItem("pdfFileName", file.name);
+        localStorage.setItem("pdfFile", base64);
+        localStorage.setItem("pdfFileName", file.name);
         toast.dismiss(); // Remove loading toast
         toast.success(`Loaded: ${file.name}`);
-        // Open editor in new tab
-        window.open("/editor", "_blank");
+        // Navigate to editor in same tab
+        window.location.href = "/editor";
       })
       .catch(error => {
         toast.dismiss(); // Remove loading toast

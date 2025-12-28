@@ -40,6 +40,7 @@ const Editor = () => {
   const [showThankYouDialog, setShowThankYouDialog] = useState(false);
   const [textHitBoxes, setTextHitBoxes] = useState<TextHitBox[]>([]);
   const [pdfScale, setPdfScale] = useState(3);
+  const [isLoading, setIsLoading] = useState(true);
 
   // Configurable text grouping thresholds
   const [lineThreshold, setLineThreshold] = useState(5);
@@ -52,9 +53,10 @@ const Editor = () => {
 
   // Load PDF - only first page for single-page editor
   useEffect(() => {
-    const pdfData = sessionStorage.getItem("pdfFile");
+    const pdfData = localStorage.getItem("pdfFile");
     if (!pdfData) {
       toast.error("No PDF file loaded. Please open a PDF from the dashboard.");
+      setIsLoading(false);
       return;
     }
 
@@ -74,6 +76,8 @@ const Editor = () => {
       } catch (error) {
         console.error("Failed to load PDF:", error);
         toast.error("Failed to load PDF");
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -551,14 +555,14 @@ const Editor = () => {
 
     toast.info(t("editor.messages.generatingPdf"));
 
-    const originalPdf = sessionStorage.getItem("pdfFile");
+    const originalPdf = localStorage.getItem("pdfFile");
     if (!originalPdf) {
       toast.error("Original PDF not found");
       return;
     }
 
     const fileName =
-      sessionStorage.getItem("pdfFileName") || "edited-document.pdf";
+      localStorage.getItem("pdfFileName") || "edited-document.pdf";
 
     await exportHybridPdf(
       fabricCanvas,
