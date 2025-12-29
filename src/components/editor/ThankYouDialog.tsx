@@ -18,7 +18,7 @@ export const ThankYouDialog = ({ open, onClose }: ThankYouDialogProps) => {
   const { t } = useTranslation();
 
   const handleBuyMeCoffee = () => {
-    window.open('https://buymeacoffee.com/azmybin', '_blank');
+    window.open('https://ko-fi.com/azmybin', '_blank');
   };
 
   const handleClosePage = () => {

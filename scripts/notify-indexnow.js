@@ -22,10 +22,17 @@ const notifyIndexNow = async () => {
   ];
 
   try {
-    const response = await fetch('/api/indexnow', {
+    // Use the IndexNow API directly instead of the local endpoint
+    const response = await fetch('https://api.indexnow.org/indexnow', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ urls })
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        host: 'freepdfeditorpro.vercel.app',
+        key: '3f721297ec084a2e8f339d0786a351bd',
+        urlList: urls
+      })
     });
 
     if (response.ok) {
@@ -39,6 +46,7 @@ const notifyIndexNow = async () => {
 };
 
 // Run this script after deployment
-if (require.main === module) {
+if (typeof window === 'undefined') {
+  // Running in Node.js environment
   notifyIndexNow();
 }
