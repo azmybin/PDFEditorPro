@@ -81,7 +81,9 @@ export const Footer = () => {
                 </Link>
               </li>
               <li>
-                <span className="text-muted-foreground">Support</span>
+                <Link to="/support" className="text-muted-foreground hover:text-foreground transition-colors">
+                  Support
+                </Link>
               </li>
             </ul>
           </div>

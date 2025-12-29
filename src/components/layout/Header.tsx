@@ -52,6 +52,12 @@ export const Header = () => {
               {t('nav.privacy')}
             </Link>
             <Link
+              to="/support"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Support
+            </Link>
+            <Link
               to="/terms-of-service"
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
@@ -115,6 +121,13 @@ export const Header = () => {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t('nav.privacy')}
+              </Link>
+              <Link
+                to="/support"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Support
               </Link>
               <Link
                 to="/terms-of-service"

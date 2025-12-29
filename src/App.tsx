@@ -17,6 +17,7 @@ const About = lazy(() => import("./pages/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const Faq = lazy(() => import("./pages/Faq"));
+const Support = lazy(() => import("./pages/Support"));
 const Blog = lazy(() => import("./pages/Blog"));
 const HowToEditPDFTextOnlineFree = lazy(() => import("./pages/blog/HowToEditPDFTextOnlineFree"));
 const PanduanLengkapMengeditTeksPDFOnlineGratis = lazy(() => import("./pages/blog/PanduanLengkapMengeditTeksPDFOnlineGratis"));
@@ -199,6 +200,14 @@ const App = () => (
               element={
                 <Suspense fallback={<PageLoader />}>
                   <EditTeksPDFTanpaAdobe />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/support"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <Support />
                 </Suspense>
               }
             />
