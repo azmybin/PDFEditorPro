@@ -89,8 +89,8 @@ const Dashboard = () => {
 
   return (
     <Layout
-      title="Upload PDF - PDFEdit Pro"
-      description="Upload your PDF file to start editing. No upload to servers, everything happens locally in your browser."
+      title="Load PDF file - PDFEdit Pro"
+      description="Load your PDF file to start editing. No upload to servers, everything happens locally in your browser."
     >
       <section className="section">
         <div className="container-wide">

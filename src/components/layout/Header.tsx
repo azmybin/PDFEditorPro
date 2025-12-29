@@ -34,6 +34,12 @@ export const Header = () => {
               {t('nav.about', 'About')}
             </Link>
             <Link
+              to="/blog"
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Blog
+            </Link>
+            <Link
               to="/how-to-use"
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
@@ -88,6 +94,13 @@ export const Header = () => {
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {t('nav.about', 'About')}
+              </Link>
+              <Link
+                to="/blog"
+                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Blog
               </Link>
               <Link
                 to="/how-to-use"

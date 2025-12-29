@@ -16,6 +16,18 @@ const HowToUse = lazy(() => import("./pages/HowToUse"));
 const About = lazy(() => import("./pages/About"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const Faq = lazy(() => import("./pages/Faq"));
+const Blog = lazy(() => import("./pages/Blog"));
+const HowToEditPDFTextOnlineFree = lazy(() => import("./pages/blog/HowToEditPDFTextOnlineFree"));
+const PanduanLengkapMengeditTeksPDFOnlineGratis = lazy(() => import("./pages/blog/PanduanLengkapMengeditTeksPDFOnlineGratis"));
+const UltimateGuideToPDFEditorsNoUpload = lazy(() => import("./pages/blog/UltimateGuideToPDFEditorsNoUpload"));
+const PanduanUtamaEditorPDFTanpaUnggahan = lazy(() => import("./pages/blog/PanduanUtamaEditorPDFTanpaUnggahan"));
+const FreePDFEditorsWithoutRegistration = lazy(() => import("./pages/blog/FreePDFEditorsWithoutRegistration"));
+const EditorPDFTanpaRegistrasi = lazy(() => import("./pages/blog/EditorPDFTanpaRegistrasi"));
+const HowToAddSignaturesToPDFsOnline = lazy(() => import("./pages/blog/HowToAddSignaturesToPDFsOnline"));
+const CaraMenambahkanTandaTanganKePDFOnline = lazy(() => import("./pages/blog/CaraMenambahkanTandaTanganKePDFOnline"));
+const EditPDFTextWithoutAdobe = lazy(() => import("./pages/blog/EditPDFTextWithoutAdobe"));
+const EditTeksPDFTanpaAdobe = lazy(() => import("./pages/blog/EditTeksPDFTanpaAdobe"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -91,6 +103,102 @@ const App = () => (
               element={
                 <Suspense fallback={<PageLoader />}>
                   <TermsOfService />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/faq"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <Faq />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <Blog />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/how-to-edit-pdf-text-online-free"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <HowToEditPDFTextOnlineFree />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/panduan-mengedit-teks-pdf-online-gratis"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <PanduanLengkapMengeditTeksPDFOnlineGratis />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/pdf-editors-no-upload"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <UltimateGuideToPDFEditorsNoUpload />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/editor-pdf-tanpa-upload"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <PanduanUtamaEditorPDFTanpaUnggahan />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/free-pdf-editors-no-registration"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <FreePDFEditorsWithoutRegistration />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/editor-pdf-tanpa-registrasi"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <EditorPDFTanpaRegistrasi />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/how-to-add-signatures-to-pdfs-online"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <HowToAddSignaturesToPDFsOnline />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/cara-menambahkan-tanda-tangan-ke-pdf-online"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <CaraMenambahkanTandaTanganKePDFOnline />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/edit-pdf-text-without-adobe"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <EditPDFTextWithoutAdobe />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/blog/edit-teks-pdf-tanpa-adobe"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <EditTeksPDFTanpaAdobe />
                 </Suspense>
               }
             />

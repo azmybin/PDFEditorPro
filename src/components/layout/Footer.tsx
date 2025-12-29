@@ -76,7 +76,9 @@ export const Footer = () => {
                 <span className="text-muted-foreground">Video Tutorials</span>
               </li>
               <li>
-                <span className="text-muted-foreground">FAQ</span>
+                <Link to="/faq" className="text-muted-foreground hover:text-foreground transition-colors">
+                  {t('nav.faq')}
+                </Link>
               </li>
               <li>
                 <span className="text-muted-foreground">Support</span>
