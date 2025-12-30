@@ -221,7 +221,7 @@ const App = () => (
             />
           </Routes>
         </BrowserRouter>
-        {/* ✅ Vercel Analytics */}
+        {/* Analytics */}
         <Analytics />
       </TooltipProvider>
     </QueryClientProvider>
