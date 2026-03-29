@@ -72,6 +72,10 @@ Manage: https://pdfeditorpro.vercel.app/admin/comments
     const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
     console.log('Telegram API URL:', url.replace(botToken, '***'));
     
+    // Create abort controller for timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
+    
     const response = await fetch(url, {
       method: 'POST',
       headers: {
@@ -82,7 +86,10 @@ Manage: https://pdfeditorpro.vercel.app/admin/comments
         text: message,
         parse_mode: 'Markdown',
       }),
+      signal: controller.signal,
     });
+    
+    clearTimeout(timeoutId);
 
     console.log('Telegram API response status:', response.status);
 
@@ -93,8 +100,12 @@ Manage: https://pdfeditorpro.vercel.app/admin/comments
       const result = await response.json();
       console.log('Telegram notification sent successfully:', result);
     }
-  } catch (error) {
-    console.error('Failed to send Telegram notification:', error);
+  } catch (error: any) {
+    if (error.name === 'AbortError') {
+      console.error('Telegram notification timed out after 5 seconds');
+    } else {
+      console.error('Failed to send Telegram notification:', error);
+    }
   }
 }
 
@@ -172,8 +183,12 @@ export default async function handler(
 
       await kv.set('comments', [newComment, ...comments]);
 
-      // Send Telegram notification (async, don't wait)
-      sendTelegramNotification(newComment);
+      console.log('Comment saved, sending Telegram notification...');
+
+      // Send Telegram notification (await to ensure it completes)
+      await sendTelegramNotification(newComment);
+
+      console.log('Comment posted successfully, response sent to client');
 
       return res.status(201).json(newComment);
     } catch (error) {
