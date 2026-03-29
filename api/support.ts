@@ -1,4 +1,4 @@
-import { kv } from '../src/lib/kv';
+import { kv } from './lib/kv';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 export interface Comment {
