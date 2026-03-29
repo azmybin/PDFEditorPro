@@ -34,9 +34,16 @@ function verifyAdmin(req: VercelRequest): boolean {
 async function sendTelegramNotification(comment: Comment) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  
+
+  console.log('Telegram config check:', {
+    hasToken: !!botToken,
+    hasChatId: !!chatId,
+    tokenLength: botToken?.length || 0,
+    chatIdValue: chatId || 'undefined'
+  });
+
   if (!botToken || !chatId) {
-    console.log('Telegram not configured, skipping notification');
+    console.error('Telegram NOT configured - missing credentials');
     return;
   }
 
@@ -59,27 +66,32 @@ ${comment.text}
 Manage: https://pdfeditorpro.vercel.app/admin/comments
 `.trim();
 
+  console.log('Sending Telegram message to chat:', chatId);
+
   try {
-    const response = await fetch(
-      `https://api.telegram.org/bot${botToken}/sendMessage`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          chat_id: chatId,
-          text: message,
-          parse_mode: 'Markdown',
-        }),
-      }
-    );
+    const url = `https://api.telegram.org/bot${botToken}/sendMessage`;
+    console.log('Telegram API URL:', url.replace(botToken, '***'));
+    
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: message,
+        parse_mode: 'Markdown',
+      }),
+    });
+
+    console.log('Telegram API response status:', response.status);
 
     if (!response.ok) {
       const error = await response.json();
       console.error('Telegram API error:', error);
     } else {
-      console.log('Telegram notification sent successfully');
+      const result = await response.json();
+      console.log('Telegram notification sent successfully:', result);
     }
   } catch (error) {
     console.error('Failed to send Telegram notification:', error);
