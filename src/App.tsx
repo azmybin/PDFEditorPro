@@ -18,6 +18,7 @@ const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const Faq = lazy(() => import("./pages/Faq"));
 const Support = lazy(() => import("./pages/Support"));
+const AdminComments = lazy(() => import("./pages/AdminComments"));
 const Blog = lazy(() => import("./pages/Blog"));
 const HowToEditPDFTextOnlineFree = lazy(() => import("./pages/blog/HowToEditPDFTextOnlineFree"));
 const PanduanLengkapMengeditTeksPDFOnlineGratis = lazy(() => import("./pages/blog/PanduanLengkapMengeditTeksPDFOnlineGratis"));
@@ -208,6 +209,14 @@ const App = () => (
               element={
                 <Suspense fallback={<PageLoader />}>
                   <Support />
+                </Suspense>
+              }
+            />
+            <Route
+              path="/admin/comments"
+              element={
+                <Suspense fallback={<PageLoader />}>
+                  <AdminComments />
                 </Suspense>
               }
             />

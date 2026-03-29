@@ -3,8 +3,15 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
-import { MessageCircle, Send, User, Calendar, Mail, ThumbsUp } from "lucide-react";
+import { MessageCircle, Send, User, Calendar, Mail, ThumbsUp, Reply as ReplyIcon } from "lucide-react";
 import { toast } from "sonner";
+
+interface Reply {
+  id: string;
+  text: string;
+  date: string;
+  isAuthor: boolean;
+}
 
 interface Comment {
   id: string;
@@ -12,6 +19,15 @@ interface Comment {
   author: string;
   date: string;
   likes: number;
+  likedBy?: string[];
+  replies?: Reply[];
+}
+
+interface CommentsResponse {
+  comments: Comment[];
+  total: number;
+  page: number;
+  hasMore: boolean;
 }
 
 const Support = () => {
@@ -20,24 +36,44 @@ const Support = () => {
   const [comments, setComments] = useState<Comment[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [totalComments, setTotalComments] = useState(0);
 
-  // Your email address for direct contact
-  // Set VITE_SUPPORT_EMAIL in .env or Vercel environment variables
+  // Generate a unique user ID for tracking likes
+  const [userId, setUserId] = useState<string>("");
+
   const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL || "your-email@example.com";
 
   useEffect(() => {
-    fetchComments();
+    // Generate or retrieve user ID for likes
+    let storedUserId = localStorage.getItem('pdf_editor_user_id');
+    if (!storedUserId) {
+      storedUserId = `user_${Math.random().toString(36).substr(2, 9)}`;
+      localStorage.setItem('pdf_editor_user_id', storedUserId);
+    }
+    setUserId(storedUserId);
+    
+    fetchComments(1);
   }, []);
 
-  const fetchComments = async () => {
+  const fetchComments = async (pageNum: number) => {
     try {
-      const response = await fetch("/api/support");
+      const response = await fetch(`/api/support?page=${pageNum}&limit=10`);
       if (response.ok) {
-        const data = await response.json();
-        setComments(data);
+        const data: CommentsResponse = await response.json();
+        if (pageNum === 1) {
+          setComments(data.comments);
+        } else {
+          setComments(prev => [...prev, ...data.comments]);
+        }
+        setHasMore(data.hasMore);
+        setTotalComments(data.total);
+        setPage(data.page);
       }
     } catch (error) {
       console.error("Failed to fetch comments:", error);
+      toast.error("Failed to load comments");
     } finally {
       setIsLoading(false);
     }
@@ -65,6 +101,7 @@ const Support = () => {
       if (response.ok) {
         const newComment = await response.json();
         setComments(prev => [newComment, ...prev]);
+        setTotalComments(prev => prev + 1);
         setComment("");
         setAuthorName("");
         toast.success("Your comment has been posted successfully!");
@@ -77,6 +114,33 @@ const Support = () => {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleLike = async (commentId: string, currentLikes: number) => {
+    try {
+      const response = await fetch("/api/support", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          commentId, 
+          action: 'like',
+          userId 
+        })
+      });
+
+      if (response.ok) {
+        const updatedComment = await response.json();
+        setComments(prev => prev.map(c => 
+          c.id === commentId ? updatedComment : c
+        ));
+      }
+    } catch (error) {
+      console.error("Failed to like comment:", error);
+    }
+  };
+
+  const loadMore = () => {
+    fetchComments(page + 1);
   };
 
   const formatDate = (dateString: string) => {
@@ -223,9 +287,14 @@ const Support = () => {
       <section className="section">
         <div className="container-wide">
           <div className="mx-auto max-w-2xl">
-            <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
+            <h2 className="text-3xl font-bold text-foreground mb-2 text-center">
               Community Feedback
             </h2>
+            {totalComments > 0 && (
+              <p className="text-center text-muted-foreground mb-8">
+                {totalComments} comment{totalComments !== 1 ? 's' : ''} shared
+              </p>
+            )}
 
             {isLoading ? (
               <div className="text-center py-12">
@@ -237,45 +306,83 @@ const Support = () => {
                 <p className="text-muted-foreground">No comments yet. Be the first to share your thoughts!</p>
               </div>
             ) : (
-              <div className="space-y-6">
-                {comments.map((comment) => (
-                  <div key={comment.id} className="bg-card border border-border rounded-xl p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0">
-                        <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                          <User className="h-5 w-5 text-primary" />
+              <>
+                <div className="space-y-6">
+                  {comments.map((comment) => (
+                    <div key={comment.id} className="bg-card border border-border rounded-xl p-6">
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0">
+                          <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                            <User className="h-5 w-5 text-primary" />
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-2">
-                          <span className="font-medium text-foreground">
-                            {comment.author}
-                          </span>
-                          <span className="text-xs text-muted-foreground flex items-center gap-1">
-                            <Calendar className="h-3 w-3" />
-                            {formatDate(comment.date)}
-                          </span>
-                        </div>
-                        <p className="text-muted-foreground mb-3">
-                          {comment.text}
-                        </p>
-                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                          <button 
-                            className="flex items-center gap-1 hover:text-foreground transition-colors"
-                            onClick={() => {
-                              // Like functionality can be added here
-                              toast.info("Like feature coming soon!");
-                            }}
-                          >
-                            <ThumbsUp className="h-4 w-4" />
-                            <span>{comment.likes}</span>
-                          </button>
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="font-medium text-foreground">{comment.author}</span>
+                            <span className="text-xs text-muted-foreground flex items-center gap-1">
+                              <Calendar className="h-3 w-3" />
+                              {formatDate(comment.date)}
+                            </span>
+                          </div>
+                          <p className="text-muted-foreground mb-3">
+                            {comment.text}
+                          </p>
+                          <div className="flex items-center gap-4 text-sm">
+                            <button 
+                              className="flex items-center gap-1 hover:text-foreground transition-colors"
+                              onClick={() => handleLike(comment.id, comment.likes)}
+                            >
+                              <ThumbsUp className="h-4 w-4" />
+                              <span>{comment.likes}</span>
+                              <span className="text-muted-foreground">likes</span>
+                            </button>
+                            <button 
+                              className="flex items-center gap-1 hover:text-foreground transition-colors text-muted-foreground"
+                              onClick={() => {
+                                toast.info("Admin replies coming soon!");
+                              }}
+                            >
+                              <ReplyIcon className="h-4 w-4" />
+                              <span>Reply</span>
+                            </button>
+                          </div>
+                          
+                          {/* Replies */}
+                          {comment.replies && comment.replies.length > 0 && (
+                            <div className="mt-4 ml-4 space-y-3 border-l-2 border-primary/20 pl-4">
+                              {comment.replies.map((reply) => (
+                                <div key={reply.id} className="text-sm">
+                                  <div className="flex items-center gap-2 mb-1">
+                                    <span className="font-medium text-foreground">
+                                      {reply.isAuthor ? 'PDFEdit Pro Team' : 'User'}
+                                    </span>
+                                    <span className="text-xs text-muted-foreground">
+                                      {formatDate(reply.date)}
+                                    </span>
+                                  </div>
+                                  <p className="text-muted-foreground">{reply.text}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
+                  ))}
+                </div>
+
+                {hasMore && (
+                  <div className="mt-8 text-center">
+                    <Button
+                      onClick={loadMore}
+                      variant="outline"
+                      size="lg"
+                    >
+                      Load More Comments
+                    </Button>
                   </div>
-                ))}
-              </div>
+                )}
+              </>
             )}
           </div>
         </div>
