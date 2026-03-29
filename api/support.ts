@@ -63,7 +63,7 @@ async function sendTelegramNotification(comment: Comment) {
 ${comment.text}
 
 ---
-Manage: https://pdfeditorpro.vercel.app/admin/comments
+Manage: https://freepdfeditorpro.vercel.app/admin/comments
 `.trim();
 
   console.log('Sending Telegram message to chat:', chatId);
