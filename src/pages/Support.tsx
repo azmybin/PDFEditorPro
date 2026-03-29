@@ -1,38 +1,49 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { useState } from "react";
-import { MessageCircle, Send, User, Calendar } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { useState, useEffect } from "react";
+import { MessageCircle, Send, User, Calendar, Mail, ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
+
+interface Comment {
+  id: string;
+  text: string;
+  author: string;
+  date: string;
+  likes: number;
+}
 
 const Support = () => {
   const [comment, setComment] = useState("");
-  const [comments, setComments] = useState([
-    {
-      id: 1,
-      text: "This PDF editor is amazing! So easy to use and completely free. The client-side processing is a huge plus for privacy.",
-      author: "Anonymous User",
-      date: "2025-01-10",
-      likes: 12
-    },
-    {
-      id: 2,
-      text: "Would love to see handwriting recognition feature added. That would make this tool perfect for my workflow.",
-      author: "PDF Lover",
-      date: "2025-01-12",
-      likes: 8
-    },
-    {
-      id: 3,
-      text: "The signature feature works great! Finally a PDF tool that doesn't require registration or uploading files.",
-      author: "Document Pro",
-      date: "2025-01-14",
-      likes: 15
-    }
-  ]);
+  const [authorName, setAuthorName] = useState("");
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Your email address for direct contact
+  // Set VITE_SUPPORT_EMAIL in .env or Vercel environment variables
+  const supportEmail = import.meta.env.VITE_SUPPORT_EMAIL || "your-email@example.com";
+
+  useEffect(() => {
+    fetchComments();
+  }, []);
+
+  const fetchComments = async () => {
+    try {
+      const response = await fetch("/api/support");
+      if (response.ok) {
+        const data = await response.json();
+        setComments(data);
+      }
+    } catch (error) {
+      console.error("Failed to fetch comments:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!comment.trim()) {
       toast.error("Please enter your comment before submitting.");
@@ -41,21 +52,40 @@ const Support = () => {
 
     setIsSubmitting(true);
 
-    // Simulate adding a new comment
-    setTimeout(() => {
-      const newComment = {
-        id: comments.length + 1,
-        text: comment,
-        author: "Anonymous",
-        date: new Date().toISOString().split('T')[0],
-        likes: 0
-      };
+    try {
+      const response = await fetch("/api/support", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          text: comment, 
+          author: authorName.trim() || "Anonymous" 
+        })
+      });
 
-      setComments([newComment, ...comments]);
-      setComment("");
+      if (response.ok) {
+        const newComment = await response.json();
+        setComments(prev => [newComment, ...prev]);
+        setComment("");
+        setAuthorName("");
+        toast.success("Your comment has been posted successfully!");
+      } else {
+        const error = await response.json();
+        toast.error(error.error || "Failed to post comment. Please try again.");
+      }
+    } catch (error) {
+      toast.error("An error occurred. Please try again later.");
+    } finally {
       setIsSubmitting(false);
-      toast.success("Your comment has been posted successfully!");
-    }, 800);
+    }
+  };
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { 
+      year: 'numeric', 
+      month: 'short', 
+      day: 'numeric' 
+    });
   };
 
   return (
@@ -79,8 +109,32 @@ const Support = () => {
         </div>
       </section>
 
-      {/* Comment Form Section */}
+      {/* Contact Directly Section */}
       <section className="section">
+        <div className="container-wide">
+          <div className="mx-auto max-w-2xl">
+            <div className="bg-primary/10 border border-primary/20 rounded-2xl p-8 text-center">
+              <Mail className="h-12 w-12 text-primary mx-auto mb-4" />
+              <h2 className="text-2xl font-bold text-foreground mb-3">
+                Need Direct Support?
+              </h2>
+              <p className="text-muted-foreground mb-6">
+                Have a bug report, privacy concern, or business inquiry? 
+                Contact me directly via email.
+              </p>
+              <Button asChild variant="default">
+                <a href={`mailto:${supportEmail}?subject=PDFEdit Pro Support&body=Hi,%0A%0AI'm contacting you about PDFEdit Pro...`}>
+                  <Mail className="h-4 w-4 mr-2" />
+                  Send Email
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comment Form Section */}
+      <section className="section bg-secondary/30">
         <div className="container-wide">
           <div className="mx-auto max-w-2xl">
             <div className="bg-card border border-border rounded-2xl p-8">
@@ -89,6 +143,18 @@ const Support = () => {
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-6">
+                <div>
+                  <label htmlFor="author" className="block text-sm font-medium text-foreground mb-2">
+                    Name (Optional)
+                  </label>
+                  <Input
+                    id="author"
+                    value={authorName}
+                    onChange={(e) => setAuthorName(e.target.value)}
+                    placeholder="Your name or nickname"
+                  />
+                </div>
+
                 <div>
                   <label htmlFor="comment" className="block text-sm font-medium text-foreground mb-2">
                     Your Comment or Suggestion
@@ -154,50 +220,69 @@ const Support = () => {
       </section>
 
       {/* Comments Section */}
-      <section className="section bg-secondary/30">
+      <section className="section">
         <div className="container-wide">
           <div className="mx-auto max-w-2xl">
             <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
               Community Feedback
             </h2>
 
-            <div className="space-y-6">
-              {comments.map((comment) => (
-                <div key={comment.id} className="bg-card border border-border rounded-xl p-6">
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0">
-                      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-                        <User className="h-5 w-5 text-primary" />
+            {isLoading ? (
+              <div className="text-center py-12">
+                <p className="text-muted-foreground">Loading comments...</p>
+              </div>
+            ) : comments.length === 0 ? (
+              <div className="text-center py-12 bg-secondary/30 rounded-2xl border border-border">
+                <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground">No comments yet. Be the first to share your thoughts!</p>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                {comments.map((comment) => (
+                  <div key={comment.id} className="bg-card border border-border rounded-xl p-6">
+                    <div className="flex items-start gap-4">
+                      <div className="flex-shrink-0">
+                        <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
+                          <User className="h-5 w-5 text-primary" />
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <span className="font-medium text-foreground">{comment.author}</span>
-                        <span className="text-xs text-muted-foreground flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          {comment.date}
-                        </span>
-                      </div>
-                      <p className="text-muted-foreground mb-3">
-                        {comment.text}
-                      </p>
-                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                        <button className="flex items-center gap-1 hover:text-foreground transition-colors">
-                          <span>👍</span>
-                          <span>{comment.likes}</span>
-                        </button>
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-medium text-foreground">
+                            {comment.author}
+                          </span>
+                          <span className="text-xs text-muted-foreground flex items-center gap-1">
+                            <Calendar className="h-3 w-3" />
+                            {formatDate(comment.date)}
+                          </span>
+                        </div>
+                        <p className="text-muted-foreground mb-3">
+                          {comment.text}
+                        </p>
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                          <button 
+                            className="flex items-center gap-1 hover:text-foreground transition-colors"
+                            onClick={() => {
+                              // Like functionality can be added here
+                              toast.info("Like feature coming soon!");
+                            }}
+                          >
+                            <ThumbsUp className="h-4 w-4" />
+                            <span>{comment.likes}</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section className="section">
+      <section className="section bg-secondary/30">
         <div className="container-wide">
           <div className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-bold text-foreground mb-8 text-center">
@@ -210,8 +295,8 @@ const Support = () => {
                   Is my comment truly anonymous?
                 </h3>
                 <p className="text-muted-foreground">
-                  Yes, all comments are completely anonymous. We don't collect any personal information
-                  when you post a comment. Your privacy is important to us.
+                  Yes, you can choose to remain anonymous by not entering a name. 
+                  We don't collect any personal information when you post a comment.
                 </p>
               </div>
 
@@ -227,11 +312,12 @@ const Support = () => {
 
               <div className="bg-card border border-border rounded-xl p-6">
                 <h3 className="font-semibold text-foreground mb-2">
-                  How can I report a bug or issue?
+                  How can I report a bug or sensitive issue?
                 </h3>
                 <p className="text-muted-foreground">
-                  You can report bugs or issues through this community feedback section.
-                  Please provide as much detail as possible about the issue you're experiencing.
+                  For bugs or sensitive issues, please contact us directly via email 
+                  using the "Send Email" button above. This ensures your report 
+                  gets immediate attention.
                 </p>
               </div>
             </div>
@@ -240,7 +326,7 @@ const Support = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="section bg-secondary/30">
+      <section className="section">
         <div className="container-wide">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl mb-6">
@@ -249,7 +335,7 @@ const Support = () => {
             <p className="text-lg text-muted-foreground mb-8">
               Share your experiences, suggest new features, and connect with other users.
             </p>
-            <Button asChild>
+            <Button asChild size="lg">
               <a href="#comment-form">
                 Share Your Feedback
               </a>
