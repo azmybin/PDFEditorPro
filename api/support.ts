@@ -1,5 +1,8 @@
-import { kv } from './lib/kv';
+import { Redis } from '@upstash/redis';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+
+// Initialize Redis client
+const kv = Redis.fromEnv();
 
 export interface Comment {
   id: string;
